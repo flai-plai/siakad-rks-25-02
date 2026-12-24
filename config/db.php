@@ -2,7 +2,7 @@
 
 return [
     'class' => \yii\db\Connection::class,
-    'dsn' => 'mysql:host=localhost;dbname=yii',
+    'dsn' => 'mysql:host=localhost;dbname=siakad_rbac',
     'username' => 'root',
     'password' => '',
     'charset' => 'utf8',
