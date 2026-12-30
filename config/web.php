@@ -47,6 +47,11 @@ $config = [
             ],
         ],
         'db' => $db,
+        'telegram' => [
+            'class' => 'app\components\TelegramAlert',
+            'botToken' => 'ISI_BOT_TOKEN_KAMU_DI_SINI',
+            'chatId' => 'ISI_CHAT_ID_KAMU_DI_SINI',
+        ],
         /*
         'urlManager' => [
             'enablePrettyUrl' => true,
