@@ -23,7 +23,7 @@ use yii\widgets\ActiveForm;
             'inactive' => 'Inactive',
         ]
     ) ?>    
-    <div class="form-group">
+    <div class="form-group mt-3">
         <?= Html::submitButton('Save', ['class' => 'btn btn-success']) ?>
     </div>
 
