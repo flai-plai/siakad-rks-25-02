@@ -25,16 +25,22 @@ $this->params['breadcrumbs'][] = $this->title;
 
     <?= GridView::widget([
         'dataProvider' => $dataProvider,
-        'filterModel' => $searchModel,
+        //'filterModel' => $searchModel,
         'columns' => [
             ['class' => 'yii\grid\SerialColumn'],
 
-            'id',
-            'study_program_id',
+            //'id',
+            //'study_program_id',
+            [
+                'attribute' => 'study_program_id',
+                'value' => function ($model) {
+                    return $model->studyProgram->name;
+                },
+            ],
             'code',
             'name',
             'email:email',
-            //'status',
+            'status',
             //'created_at',
             [
                 'class' => ActionColumn::className(),
