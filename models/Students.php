@@ -17,11 +17,7 @@ use Yii;
  * @property string $status
  * @property string|null $created_at
  *
- * @property CourseEnrollments[] $courseEnrollments
- * @property LecturePlans[] $lecturePlans
- * @property Presences[] $presences
  * @property StudyPrograms $studyProgram
- * @property Users $users
  */
 class Students extends \yii\db\ActiveRecord
 {
@@ -51,7 +47,8 @@ class Students extends \yii\db\ActiveRecord
             [['status'], 'default', 'value' => 'active'],
             [['study_program_id', 'nim', 'name', 'birth_date', 'registered_date', 'entry_year'], 'required'],
             [['study_program_id'], 'integer'],
-            [['birth_date', 'registered_date', 'entry_year', 'created_at'], 'safe'],
+            [['birth_date', 'registered_date'], 'date', 'format' => 'php:Y-m-d'],
+            [['entry_year'], 'integer', 'min' => 1901, 'max' => 2155],
             [['status'], 'string'],
             [['nim'], 'string', 'max' => 30],
             [['name'], 'string', 'max' => 150],
@@ -80,36 +77,6 @@ class Students extends \yii\db\ActiveRecord
     }
 
     /**
-     * Gets query for [[CourseEnrollments]].
-     *
-     * @return \yii\db\ActiveQuery
-     */
-    public function getCourseEnrollments()
-    {
-        return $this->hasMany(CourseEnrollments::class, ['student_id' => 'id']);
-    }
-
-    /**
-     * Gets query for [[LecturePlans]].
-     *
-     * @return \yii\db\ActiveQuery
-     */
-    public function getLecturePlans()
-    {
-        return $this->hasMany(LecturePlans::class, ['id' => 'lecture_plan_id'])->viaTable('presences', ['student_id' => 'id']);
-    }
-
-    /**
-     * Gets query for [[Presences]].
-     *
-     * @return \yii\db\ActiveQuery
-     */
-    public function getPresences()
-    {
-        return $this->hasMany(Presences::class, ['student_id' => 'id']);
-    }
-
-    /**
      * Gets query for [[StudyProgram]].
      *
      * @return \yii\db\ActiveQuery
@@ -117,16 +84,6 @@ class Students extends \yii\db\ActiveRecord
     public function getStudyProgram()
     {
         return $this->hasOne(StudyPrograms::class, ['id' => 'study_program_id']);
-    }
-
-    /**
-     * Gets query for [[Users]].
-     *
-     * @return \yii\db\ActiveQuery
-     */
-    public function getUsers()
-    {
-        return $this->hasOne(Users::class, ['student_id' => 'id']);
     }
 
 
